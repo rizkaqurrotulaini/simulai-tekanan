@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Simulasi Tekanan Hidrostatis</title>
+
+<style>
+
+body{
+font-family:Arial,sans-serif;
+background:#eef7ff;
+text-align:center;
+padding:20px;
+}
+
+.container{
+max-width:850px;
+margin:auto;
+background:white;
+padding:20px;
+border-radius:15px;
+box-shadow:0 0 10px rgba(0,0,0,.15);
+}
+
+select{
+padding:8px;
+font-size:16px;
+}
+
+.slider{
+width:90%;
+}
+
+.visual{
+width:180px;
+height:350px;
+border:3px solid #333;
+margin:20px auto;
+position:relative;
+overflow:hidden;
+border-radius:10px;
+}
+
+.water{
+position:absolute;
+bottom:0;
+width:100%;
+background:#4da6ff;
+height:25%;
+transition:.5s;
+}
+
+.sensor{
+position:absolute;
+width:100%;
+height:4px;
+background:red;
+}
+
+.hasil{
+font-size:22px;
+font-weight:bold;
+margin-top:20px;
+}
+
+.info{
+background:#fff8d6;
+padding:15px;
+border-radius:10px;
+margin-bottom:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🌊 Simulasi Tekanan Hidrostatis</h2>
+
+<div class="info">
+<b>Pertanyaan Prediksi</b><br>
+Jika kedalaman sama, zat cair manakah yang menghasilkan tekanan lebih besar:
+air, minyak, atau raksa?
+</div>
+
+<h3>Pilih Zat Cair</h3>
+
+<select id="rho" onchange="update()">
+
+<option value="800">
+Minyak (800 kg/m³)
+</option>
+
+<option value="1000" selected>
+Air (1000 kg/m³)
+</option>
+
+<option value="13600">
+Raksa (13600 kg/m³)
+</option>
+
+</select>
+
+<h3>Kedalaman</h3>
+
+<input
+type="range"
+class="slider"
+id="depth"
+min="1"
+max="20"
+value="5"
+oninput="update()">
+
+<p>
+Kedalaman:
+<span id="depthValue">5</span> m
+</p>
+
+<div class="visual">
+
+<div class="water" id="water"></div>
+
+<div class="sensor" id="sensor"></div>
+
+</div>
+
+<div class="hasil" id="hasil"></div>
+
+<div id="analisis"></div>
+
+</div>
+
+<script>
+
+function update(){
+
+let rho =
+parseFloat(
+document.getElementById("rho").value
+);
+
+let h =
+parseFloat(
+document.getElementById("depth").value
+);
+
+let g = 10;
+
+let P = rho*g*h;
+
+document.getElementById(
+"depthValue"
+).innerHTML = h;
+
+document.getElementById(
+"hasil"
+).innerHTML =
+"Tekanan Hidrostatis = "
++ P.toLocaleString()
++ " Pa";
+
+let waterHeight =
+(h/20)*100;
+
+document.getElementById(
+"water"
+).style.height =
+waterHeight + "%";
+
+let sensorPos =
+100 - waterHeight;
+
+document.getElementById(
+"sensor"
+).style.bottom =
+waterHeight + "%";
+
+let pesan="";
+
+if(rho==800){
+
+pesan =
+"💡 Minyak memiliki massa jenis lebih kecil sehingga menghasilkan tekanan lebih kecil.";
+
+}
+
+else if(rho==1000){
+
+pesan =
+"💡 Air menghasilkan tekanan lebih besar daripada minyak pada kedalaman yang sama.";
+
+}
+
+else{
+
+pesan =
+"💡 Raksa memiliki massa jenis sangat besar sehingga menghasilkan tekanan terbesar.";
+
+}
+
+document.getElementById(
+"analisis"
+).innerHTML =
+"<br>"+pesan;
+
+}
+
+update();
+
+</script>
+
+</body>
+</html>
