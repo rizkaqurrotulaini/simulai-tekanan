@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulasi Massa Jenis</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#eef6ff;
+    text-align:center;
+    padding:20px;
+}
+
+.card{
+    max-width:700px;
+    margin:auto;
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.15);
+}
+
+.slider{
+    width:90%;
+}
+
+.hasil{
+    margin-top:20px;
+    font-size:20px;
+    font-weight:bold;
+}
+
+.prediksi{
+    background:#fff8d6;
+    padding:15px;
+    border-radius:10px;
+    margin-bottom:20px;
+}
+
+.refleksi{
+    margin-top:20px;
+    background:#e8f5e9;
+    padding:15px;
+    border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h2>📌 INGAT KEMBALI: MASSA JENIS</h2>
+
+<div class="prediksi">
+<b>Pertanyaan Prediksi</b><br><br>
+Jika volume dua benda sama tetapi massanya berbeda,
+menurutmu benda mana yang memiliki massa jenis lebih besar?
+</div>
+
+<h3>Massa (kg)</h3>
+
+<input
+type="range"
+class="slider"
+id="massa"
+min="1"
+max="50"
+value="10"
+oninput="update()">
+
+<p>
+Massa = <span id="massaValue">10</span> kg
+</p>
+
+<h3>Volume (m³)</h3>
+
+<input
+type="range"
+class="slider"
+id="volume"
+min="1"
+max="20"
+value="5"
+oninput="update()">
+
+<p>
+Volume = <span id="volumeValue">5</span> m³
+</p>
+
+<div id="hasil" class="hasil"></div>
+
+<div id="analisis"></div>
+
+<div class="refleksi">
+<b>Refleksi</b><br>
+Massa jenis merupakan salah satu faktor yang memengaruhi tekanan hidrostatis.
+Menurutmu, jika dua zat cair memiliki kedalaman yang sama tetapi massa jenis berbeda,
+apakah tekanan yang dihasilkan juga berbeda?
+</div>
+
+</div>
+
+<script>
+
+function update(){
+
+let m = parseFloat(document.getElementById("massa").value);
+let V = parseFloat(document.getElementById("volume").value);
+
+document.getElementById("massaValue").innerHTML = m;
+document.getElementById("volumeValue").innerHTML = V;
+
+let rho = m / V;
+
+document.getElementById("hasil").innerHTML =
+"ρ = " + rho.toFixed(2) + " kg/m³";
+
+let pesan = "";
+
+if(rho < 1000){
+    pesan =
+    "💡 Massa jenis lebih kecil daripada air. Benda cenderung mengapung.";
+}
+else if(rho == 1000){
+    pesan =
+    "💡 Massa jenis sama dengan air. Benda cenderung melayang.";
+}
+else{
+    pesan =
+    "💡 Massa jenis lebih besar daripada air. Benda cenderung tenggelam.";
+}
+
+document.getElementById("analisis").innerHTML =
+"<br>" + pesan;
+
+}
+
+update();
+
+</script>
+
+</body>
+</html>
